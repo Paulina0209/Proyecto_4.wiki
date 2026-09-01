@@ -3,3 +3,4 @@
 - Pasaron las pruebas desarrolladas, sin ningún error.
 - La funcionalidad se despliega de manera exitosa en el entorno de pruebas o preproducción.
 - Se realiza la debida documentación de lo que se hizó en la historia de usuario.
+- Se cumplen todos los criterios de aceptación definidos en la historia de usuario.
