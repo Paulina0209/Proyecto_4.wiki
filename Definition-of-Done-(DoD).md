@@ -1,0 +1,5 @@
+- Fue aprobada por al menos otro desarrollador (Peer Review)
+- El código está integrado en la rama principal de manera limpia y sin conflictos.
+- Pasaron las pruebas desarrolladas, sin ningún error.
+- La funcionalidad se despliega de manera exitosa en el entorno de pruebas o preproducción.
+- Se realiza la debida documentación de lo que se hizó en la historia de usuario.
