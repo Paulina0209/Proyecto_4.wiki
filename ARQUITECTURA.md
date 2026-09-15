@@ -24,6 +24,8 @@ El conocimiento clínico permanecerá en módulos independientes bajo `guideline
 Contiene modelos, operadores, motor de inferencia, normalización de evidencia,
 auditoría y derivación controlada de prioridad de alertas.
 
+Se extendió con evaluate_rule_set_hypothetical: evalúa un rule-set contra los facts reales de un paciente fusionados con overrides explícitos, para poder responder "¿esta regla aplicaría SI estos valores adicionales fueran ciertos?" sin que el motor necesite saber para qué se usa esa pregunta. Usado por tx_clinica para TX-01.
+
 ### standards
 
 Contiene los cruces entre sistemas de gradación de organizaciones y las
@@ -56,6 +58,42 @@ en su propia tabla SQLite para que sobreviva a cerrar sesión). Ninguna
 nota adquiere estado oficial sin una acción explícita de aprobación con
 un identificador de médico autorizado. Ver `docs/ia_clinica_revision.md`.
 
+### clinical_query
+
+Implementa **IA-01 — consulta en lenguaje natural sobre el paciente** y
+**IA-06 — manejo de consultas clínicas ambiguas**. IA-06 no es un componente
+aparte: es una capa de detección previa a la respuesta dentro del mismo
+servicio (`clinical_query/ambiguity.py`), que distingue ambigüedad de paciente,
+de dato clínico o de episodio y devuelve una solicitud de aclaración
+(`QueryResponse.needs_clarification`) en vez de elegir una interpretación en
+silencio. La recuperación siempre se acota al paciente activo. Ver
+`docs/clinical_query_ambiguedad.md`.
+
+### estadificacion
+
+Contiene las capacidades de la épica Estadificación. Implementa **EST-01 —
+estadificación automática asistida**: propone componentes T/N/M y un grupo de
+estadio usando un catálogo versionado de sistemas de estadificación
+(`estadificacion/staging_systems.py`, hoy un subconjunto ilustrativo de AJCC 8ª),
+seleccionado según el tipo de cáncer del paciente. Cada propuesta conserva el
+sistema y la versión aplicados, el criterio usado para cada componente y la
+trazabilidad hasta la fila exacta de `datos_clinicos_estructurados` en
+`historia_clinica_mock`. Es apoyo a la decisión: no reemplaza el juicio del
+profesional y solo aplica criterios del sistema seleccionado.
+`estadificacion/incompleta.py` añade **EST-03 — manejo de la estadificación
+incompleta**: una capa de lectura sobre la propuesta de EST-01 que identifica
+explícitamente los componentes indeterminados, indica qué información falta para
+cada uno y comunica el rango de estadios posibles sin asumir valores ni presentar
+un estadio definitivo cuando la información es insuficiente.
+`estadificacion/confirmacion.py` añade **EST-02 — ajuste manual de
+estadificación**: registra en su propia tabla SQLite de solo-inserción
+(`confirmaciones_estadificacion`, mismo diseño que
+`dx_clinica/juicio_clinico.py` para DX-03) el estadio que el médico confirma o
+ajusta; ese siempre prevalece como el estadio vigente sobre la propuesta de
+EST-01, sin ninguna validación de concordancia, y deja registrado si difirió de
+la sugerencia (insumo directo de AUD-02, todavía no implementada). Ver
+`docs/estadificacion.md`.
+
 ### historia_clinica_mock
 
 Base de datos SQLite pequeña con datos sintéticos (pacientes, consultas,
@@ -63,6 +101,7 @@ laboratorios, imagenología, biomarcadores), usada para probar `ia_clinica`
 y `dx_clinica` de forma end-to-end. No implementa HC-01 a HC-06
 (integración real con sistemas externos); es una herramienta de
 prueba/demo. Ver `docs/historia_clinica_mock.md`.
+Se extendió con dos tablas para TX-01: datos_clinicos_estructurados (variable/valor genérico, para el vocabulario categórico que cada módulo de guidelines/ necesita — estadio TNM, biomarcadores, ECOG, etc., que no existía en ninguna tabla de texto libre previa) y comorbilidades (registro clínico de condiciones del paciente, con una columna separada tipo_contraindicacion_ici para el juicio explícito del oncólogo sobre si esa condición contraindica inmunoterapia).
 
 ### dx_clinica
 
@@ -74,14 +113,8 @@ implementación mínima de lo que después será IA-04). No usa las reglas de
 tratamiento del motor `core`/`guidelines`; solo lee sus metadatos como
 fuente de evidencia citable. Ver `docs/dx_clinica.md`.
 
-También implementa DX-03 — manejo de la incertidumbre diagnóstica y
-juicio clínico (`dx_clinica.incertidumbre` y `dx_clinica.juicio_clinico`):
-analiza el resultado de DX-02 para comunicar explícitamente cuándo una
-priorización no es confiable (información faltante, alternativas
-empatadas, o un perfil inherentemente poco específico), sin forzar nunca
-una priorización artificial; y permite registrar el juicio diagnóstico
-del médico, que prevalece siempre sobre la sugerencia del sistema. Ver
-`docs/dx_clinica_incertidumbre.md`.
+### tx_clinica
+Contiene las capacidades de la épica Tratamientos (TX-01, TX-02...). Implementa TX-01 — recomendación de tratamiento: evalúa cada régimen conocido de guidelines/<módulo>/regimens.yaml de forma hipotética contra las reglas del módulo aplicable, para generar sugerencias desde estadio/biomarcadores en vez de solo auditar concordancia (que es para lo que esas reglas fueron escritas originalmente). Implementa también TX-02 — nivel de evidencia por recomendación, leyendo evidence.native.* y source/module_version directamente de la regla y el módulo reales. No reescribe ninguna regla existente. 
 
 ### docs
 
