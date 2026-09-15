@@ -11,3 +11,6 @@ Integrate an AI agent into the clinical copilot so oncologists can interact with
 
 ## Sprint 4: 
 Deliver a secure, auditable core clinical workflow, from patient registration to a documented, safety-checked treatment decision, establishing that AI recommends but the oncologist decides, with a full traceability trail for every decision made.
+
+## Sprint 5:
+Enable oncologists to access complete, centralized, and reliable patient information by delivering fast patient search, a unified 360° clinical dashboard, centralized document management (including imaging), and clear visibility into missing data, so clinical decisions are faster, safer, and easier to share across the team.
