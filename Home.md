@@ -17,3 +17,6 @@ Deliver a secure, auditable core clinical workflow, from patient registration to
 
 ## Sprint 5: (29/09/26)
 Enable oncologists to access complete, centralized, and reliable patient information by delivering fast patient search, a unified 360° clinical dashboard, centralized document management (including imaging), and clear visibility into missing data, so clinical decisions are faster, safer, and easier to share across the team.
+
+## Sprint 6: (13/10/2026)
+Integrate external clinical data sources (prior history, labs, imaging, and biomarkers) into a unified record, backed by the access control and data governance that volume of information demands.
