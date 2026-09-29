@@ -141,3 +141,9 @@ Contiene casos sintéticos y pruebas automatizadas.
 
 No se renombrarán ni moverán carpetas o archivos sin una decisión explícita,
 documentada en `CHANGELOG.md`.
+
+## Esquema de arquitectura
+<img width="1650" height="1275" alt="Architecture Scheme_page-0001" src="https://github.com/user-attachments/assets/d5163f7f-98a4-493c-9212-ab184b05e2c8" />
+
+## Versión del esquema
+Arquitectura V1.2
