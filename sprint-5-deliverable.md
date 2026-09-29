@@ -409,4 +409,5 @@ Complete the unified patient record by integrating laboratory results, imaging (
 7. NFR-04 — Regulatory compliance (HIPAA/GDPR/local) (Paulina Medina · Highest · 8 SP)
 
 ## Arquitecture Scheme
-https://github.com/user-attachments/assets/d5163f7f-98a4-493c-9212-ab184b05e2c8
+<img width="1650" height="1275" alt="Architecture Scheme_page-0001" src="https://github.com/user-attachments/assets/7719deb0-2128-4c6e-8bcd-2a9462b9b2bd" />
+
