@@ -283,4 +283,4 @@ Integrate external clinical data sources (prior history, labs, imaging, and biom
 6. NFR-06 — Personal data compliance and rights management
 
 ## Arquitecture Scheme
-https://github.com/user-attachments/assets/d5163f7f-98a4-493c-9212-ab184b05e2c8
+<img width="1650" height="1275" alt="Architecture Scheme_page-0001" src="https://github.com/user-attachments/assets/d5163f7f-98a4-493c-9212-ab184b05e2c8" />
