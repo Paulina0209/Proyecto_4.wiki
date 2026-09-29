@@ -100,6 +100,51 @@ __This document is the deliverable sustent for sprint 5, it includes the user st
 * 2a No matches: System shows a clear "no results" message.
 * 2b Patient outside the oncologist's care or institution: System does not list the patient (SEC-01).
 
+#### UC-05: Integrate External Clinical History
+**Primary Actor**: Oncologist
+
+**Mapped Stories**: HC-01 (External medical record integration)
+
+**Description**: Loads the patient's previous clinical history from external systems (HL7/FHIR) or, when no integration exists, from an uploaded PDF, so the oncologist does not rebuild the history by hand.
+
+**Preconditions**: The oncologist is signed in (SEC-01) and the patient is registered (PAC-01).
+
+**Postconditions**: The external history is part of the patient's record, or the failure is recorded and the rest of the record stays available.
+
+**Main Flow**:
+1. Oncologist opens the patient's record and requests to synchronize their external history.
+2. System connects to the source system (FHIR R4 or HL7 v2).
+3. System verifies that the incoming data belongs to the same patient.
+4. System imports the history in a single operation, without duplicating data that was already imported.
+5. System adds the imported history to the patient's record, where diagnosis, staging, treatment and missing-information checks (UC-03) can use it.
+
+**Alternative Flows**:
+* 2a No integration available: Oncologist uploads the history as a PDF (UC-01); System links it to the patient and makes it available for consultation, even if it is unstructured.
+* 3a Patient identity does not match: System rejects the import and imports nothing.
+* 4a Synchronization fails: System notifies the oncologist, keeps no partial data, and does not block access to the rest of the record.
+
+#### UC-06: Manage Personal Data Policies and Data Subject Rights
+**Primary Actor**: Institution (data protection / clinical administrator)
+
+**Mapped Stories**: NFR-06 (Personal data compliance and rights management)
+
+**Description**: Lets the institution configure the data processing policies of its jurisdiction, record authorizations with their purpose, and handle requests related to data subject rights, all with an audit trail.
+
+**Preconditions**: The user is signed in with an administrative role (SEC-01) and the audit log is active (AUD-01).
+
+**Postconditions**: Policies, authorizations and rights requests are stored with evidence, and every action is recorded in the audit trail.
+
+**Main Flow**:
+1. Administrator configures the data processing policy that applies to the institution's jurisdiction (the system saves it as a new version).
+2. When processing requires authorization, the system records the authorization with its evidence, status and purpose.
+3. The institution receives a data subject rights request (e.g., access to the patient's data).
+4. System identifies and gathers the patient's information needed to answer the request, and tracks its deadline.
+5. System records every action on authorizations and rights requests in the audit trail (AUD-01).
+
+**Alternative Flows**:
+* 1a No administrative role: System denies access (SEC-01).
+* 2a Required authorization missing: System does not allow the processing that depends on it.
+* 3a Invalid request: System records it as rejected, with the reason.
 
 ## User Stories Developed during Sprint 5
 #### DOC-01 — Clinical document upload
@@ -163,12 +208,14 @@ _MVP_: No
 
 **Description**: Allows a clinical administrator to select which guideline(s) the institution uses by default (NCCN, ESMO, or its own internal protocol).
 
-#### HC-05 —Missing information detection
+#### HC-05 — Missing information detection
 As an oncologist, I want the system to indicate what clinical information is missing to make a decision (diagnosis, staging, or treatment), so that I do not proceed with incomplete data.
 
 _Epic_: Clinical History
 
 _Priority_: Highest
+
+_Story Points_: 8
 
 _Dependencies_: HC-01, HC-02, HC-04
 
@@ -199,6 +246,8 @@ _Epic_: Patient Management
 
 _Priority_: Highest
 
+_Story Points_: 3
+
 _Dependencies_: PAC-01
 
 _MVP_: Yes
@@ -213,7 +262,7 @@ Then the system displays matching results in real time
 
 * Given that I apply combined filters (e.g., diagnosis + treatment status)
 When there are no results
-Then the system displays a clear “no results” message instead of an empty list without explanation
+Then the system displays a clear "no results" message instead of an empty list without explanation
 
 **Business Rules:** An oncologist can only view patients under their care or within their institution, according to the permission model (linked to SEC-01).
 
@@ -225,6 +274,8 @@ As an oncologist, I want to view a 360° patient summary dashboard when I open t
 _Epic_: Patient Management
 
 _Priority_: Highest
+
+_Story Points_: 5
 
 _Dependencies_: PAC-01, HC-01
 
@@ -240,18 +291,92 @@ Then I can see the diagnosis, stage, and most recent treatment without navigatin
 
 * Given that the patient has incomplete clinical information
 When I open the dashboard
-Then I see a clear “missing information” indicator (linked to HC-05)
+Then I see a clear "missing information" indicator (linked to HC-05)
 
 **UX Considerations**: This is the most frequently used screen in the system; it requires a clear visual hierarchy and must avoid information overload.
 
 **Risks**: UX — displaying too much information without proper prioritization may reduce rather than improve efficiency.
+
+#### HC-01 — External medical record integration
+As an oncologist, I want to integrate the patient's previous clinical history (from other systems or in PDF/HL7 format), so that I do not have to manually reconstruct their medical history.
+
+_Epic_: Clinical History
+
+_Priority_: Highest
+
+_Story Points_: 8
+
+_Dependencies_: PAC-01
+
+_MVP_: Yes
+
+**Description**: Ingestion of previous clinical history from external systems (HL7/FHIR when available) or through manual/PDF upload when integration is not possible.
+
+**Acceptance Criteria:**
+
+* Given that an HL7/FHIR integration with the source system is available
+When the patient is synchronized
+Then their medical history is automatically loaded into their clinical record
+
+* Given that no integration is available
+When the oncologist uploads a clinical history PDF
+Then the document is associated with the patient and available for consultation (even if it is unstructured)
+
+* Given that synchronization fails
+When the error occurs
+Then the system notifies the user of the failure without blocking access to the rest of the clinical record
+
+**Risks**: Technical — heterogeneity of formats across institutions; regulatory — interoperability with third parties must comply with applicable data exchange agreements.
+
+**Technical Notes**: Each hospital may use a different Electronic Health Record (EHR) system, so the integration is split by source type (FHIR R4, HL7 v2 and PDF).
+
+#### NFR-06 — Personal data compliance and rights management
+As an institution, I want the system to support the application of data processing policies corresponding to the applicable jurisdiction and manage rights associated with personal information, so that compliance with applicable regulations can be facilitated.
+
+_Epic_: Non-Functional
+
+_Priority_: High
+
+_Story Points_: 5
+
+_Dependencies_: NFR-04, AUD-01
+
+_MVP_: Yes
+
+**Description**: The system must allow the institution to identify and apply the data processing policies defined according to the corresponding jurisdiction, including mechanisms to manage authorization, purpose of processing, and requests related to data subject rights when applicable.
+
+**Acceptance Criteria:**
+
+* Given that an institution uses the system
+When it configures its data processing policies
+Then it can establish the regulations and privacy policies applicable to its operations
+
+* Given that data processing requires authorization according to the defined policy
+When such authorization is recorded
+Then the system retains evidence of its existence and status
+
+* Given that an authorization or legal basis for processing has been recorded
+When it is subsequently reviewed
+Then the purpose for which it was recorded can be identified
+
+* Given that a valid request related to data subject rights is received
+When the institution processes it
+Then the system allows the necessary information to be identified and retrieved in order to address the request in accordance with the applicable policy
+
+* Given that an action related to consent, authorization, or data subject rights is performed
+When the operation is completed
+Then it is recorded in the system's audit trail
+
+**Business Rules:** The applicable regulations depend on the jurisdiction and institutional context. The system must facilitate compliance, but the definition of the legal basis, policies, and specific obligations remains the responsibility of the institution acting as the data controller.
+
+**Risks**: Regulatory — incorrect application of regulations, lack of evidence regarding authorizations, or insufficient traceability to address requests related to personal data.
 
 ## Product Goal
 Develop an intelligent clinical copilot for oncology that helps oncologists make faster and safer decisions by centralizing patient information, reducing administrative burden through automated clinical documentation, and supporting diagnosis, staging, treatment selection, and follow-up with explainable, auditable recommendations backed by scientific evidence and up-to-date clinical practice guidelines preserving the oncologist autonomy and final clinical judgment.
 
 ## Prior Sprint Goals
 #### Sprint 1: (04/08/26)
-(No hubo porque era la creación del backlog - no se había empezado a desarrollar el proyecto como tal)
+Project backlog creation and project proposal. 
 
 #### Sprint 2: (18/08/26)
 Build the first functional version of the AI-assisted clinical documentation workflow, transforming consultation data into structured and traceable clinical note drafts while keeping the physician control. It should generate structured clinical note drafts from consultation data, ensure generated information is traceable to its origin source, and prevent unsupported information and maintain physician oversight.
@@ -272,15 +397,16 @@ https://github.com/users/Paulina0209/projects/1
 ## Link to Repo
 https://github.com/Paulina0209/Proyecto_4
 ## Sprint Goal 6: (13/10/2026)
-Integrate external clinical data sources (prior history, labs, imaging, and biomarkers) into a unified record, backed by the access control and data governance that volume of information demands.
+Complete the unified patient record by integrating laboratory results, imaging (DICOM/PACS), and biopsy and biomarker data, and protect it with data encryption, informed consent for data and AI use, regulatory compliance controls, and role and preference management, so the growing volume of clinical information stays secure, properly governed, and accessible only to the right people.
 
 ## User Stories for the next sprint (Sprint 6)
-1. HC-01 — External medical record integration
-2. HC-02 — laboratory integration
-3. HC-03 — Imaging integration (DICOM/PACS)
-4. HC-04 — Biopsy and biomarker integation
-5. ADM-01 — Manage user preferences and roles
-6. NFR-06 — Personal data compliance and rights management
+1. HC-02 — Laboratory integration (Santiago Toro · Highest · 8 SP)
+2. HC-03 — Imaging integration (DICOM/PACS) (Natalia Mejía · High · 8 SP)
+3. HC-04 — Biopsy and biomarker integration (Santiago Toro · Highest · 8 SP)
+4. ADM-01 — Manage user preferences and roles (Natalia Mejía · Highest · 5 SP)
+5. SEC-02 — Encryption in transit and at rest (Paulina Medina · Highest · 8 SP)
+6. SEC-03 — Informed consent and privacy (Paulina Medina · Highest · 5 SP)
+7. NFR-04 — Regulatory compliance (HIPAA/GDPR/local) (Paulina Medina · Highest · 8 SP)
 
 ## Arquitecture Scheme
-<img width="1650" height="1275" alt="Architecture Scheme_page-0001" src="https://github.com/user-attachments/assets/d5163f7f-98a4-493c-9212-ab184b05e2c8" />
+https://github.com/user-attachments/assets/d5163f7f-98a4-493c-9212-ab184b05e2c8
