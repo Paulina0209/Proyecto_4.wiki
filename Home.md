@@ -1,3 +1,5 @@
+# Problem:
+
 # Product Goal:
 Develop an intelligent clinical copilot for oncology that helps oncologists make faster and safer decisions by centralizing patient information, reducing administrative burden through automated clinical documentation, and supporting diagnosis, staging, treatment selection, and follow-up with explainable, auditable recommendations backed by scientific evidence and up-to-date clinical practice guidelines preserving the oncologist autonomy and final clinical judgment.
 
@@ -20,3 +22,6 @@ Enable oncologists to access complete, centralized, and reliable patient informa
 
 ## Sprint 6: (13/10/2026)
 Integrate external clinical data sources (prior history, labs, imaging, and biomarkers) into a unified record, backed by the access control and data governance that volume of information demands.
+
+## Sprint 7: (27/10/2026)
+
