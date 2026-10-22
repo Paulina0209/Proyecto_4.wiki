@@ -1,0 +1,1 @@
+Make the clinical copilot easier to follow and ready for real use by showing each patient's chronological timeline, adding notifications and alerts, tracking usage metrics, and guaranteeing performance, availability, accessibility, and scalability.
