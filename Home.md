@@ -24,4 +24,5 @@ Enable oncologists to access complete, centralized, and reliable patient informa
 Integrate external clinical data sources (prior history, labs, imaging, and biomarkers) into a unified record, backed by the access control and data governance that volume of information demands.
 
 ## Sprint 7: (27/10/2026)
+Make the clinical copilot easier to follow and ready for real use by showing each patient's chronological timeline, adding notifications and alerts, tracking usage metrics, and guaranteeing performance, availability, accessibility, and scalability.
 
