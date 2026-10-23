@@ -1,13 +1,5 @@
 # Diagramas
 
-Diagramas de arquitectura del copiloto clínico oncológico y de sus tres agentes de IA. Las fuentes editables (`.drawio`, se abren en [diagrams.net](https://app.diagrams.net)) están junto a cada imagen y también en el repositorio, en `docs/diagramas/`.
-
-- [Arquitectura del sistema](#arquitectura-del-sistema)
-- [Agentes del copiloto](#agentes-del-copiloto)
-  - [Agente 1 · Asistente clínico (RAG)](#agente-1--asistente-clínico-rag)
-  - [Agente 2 · Agente de tratamiento](#agente-2--agente-de-tratamiento)
-  - [Agente 3 · Agente de actualización de guías](#agente-3--agente-de-actualización-de-guías)
-
 ## Arquitectura del sistema
 
 Contenedores y componentes del sistema y los sistemas externos con los que se comunica (notación C4):
