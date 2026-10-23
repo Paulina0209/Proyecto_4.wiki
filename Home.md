@@ -1,5 +1,5 @@
 # Problem:
-
+Oncologists make complex, high-stakes decisions with patient information scattered across systems, while spending a large share of their time on administrative work. They also have no easy way to confirm that each recommendation follows the current clinical practice guidelines (such as NCCN or ESMO) and that the data behind it is complete and trustworthy.
 # Product Goal:
 Develop an intelligent clinical copilot for oncology that helps oncologists make faster and safer decisions by centralizing patient information, reducing administrative burden through automated clinical documentation, and supporting diagnosis, staging, treatment selection, and follow-up with explainable, auditable recommendations backed by scientific evidence and up-to-date clinical practice guidelines preserving the oncologist autonomy and final clinical judgment.
 
