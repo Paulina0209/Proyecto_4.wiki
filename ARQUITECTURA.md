@@ -4,6 +4,8 @@
 
 Arquitectura base v1.1.
 
+Diagramas de arquitectura y de los agentes: [[Diagramas]].
+
 ## Decisión arquitectónica
 
 El sistema separa cinco responsabilidades:
