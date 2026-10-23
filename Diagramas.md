@@ -15,13 +15,6 @@ Contenedores y componentes del sistema y los sistemas externos con los que se co
 
 Fuente: [arquitectura_copiloto.drawio](imagenes/diagramas/arquitectura_copiloto.drawio)
 
-## Agentes del copiloto
-
-Grafos de ejecución de los tres agentes de IA del proyecto en una sola vista. La leyenda distingue los nodos deterministas, los nodos con modelo de lenguaje, las herramientas, la intervención humana y las aristas condicionales.
-
-![Agentes del copiloto](imagenes/diagramas/agentes_copiloto.png)
-
-Fuente: [agentes_copiloto.drawio](imagenes/diagramas/agentes_copiloto.drawio)
 
 ### Agente 1 · Asistente clínico (RAG)
 
