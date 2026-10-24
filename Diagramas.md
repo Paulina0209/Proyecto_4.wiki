@@ -26,7 +26,7 @@ Fuente: [agente_1_asistente.drawio](imagenes/diagramas/agente_1_asistente.drawio
 
 ### Agente 2 · Agente de tratamiento
 
-`tx_clinica/agent.py` · LangChain `create_agent`. El modelo (GPT) llama herramientas. Las de lectura se ejecutan directamente; las de escritura (registrar la decisión de tratamiento, datos clínicos o la conciliación de medicamentos) pasan por `HumanInTheLoop`, que pausa hasta que el oncólogo aprueba o rechaza. El estado se guarda por conversación y las trazas van a Langfuse.
+`tx_clinica/agent.py` · LangChain `create_agent`. El modelo (GPT) recibe las reglas de seguridad y el catálogo de skills, y llama herramientas. El procedimiento de recomendación vive en la skill `ruta-recomendacion-guias` (`skills/ruta-recomendacion-guias/SKILL.md`), que el modelo carga bajo demanda con `activar_skill`; las herramientas de recomendación e interacciones no se ejecutan hasta que esa skill esté activada. Las demás de lectura se ejecutan directamente; las de escritura (registrar la decisión de tratamiento, datos clínicos o la conciliación de medicamentos) pasan por `HumanInTheLoop`, que pausa hasta que el oncólogo aprueba o rechaza. El estado se guarda por conversación y las trazas van a Langfuse.
 
 ![Agente 2 · Agente de tratamiento](imagenes/diagramas/agente_2_tratamiento.png)
 
